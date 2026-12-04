@@ -7,7 +7,6 @@ app.use(express.json());
 const db = new sqlite3.Database('./datos.db');
 db.run('CREATE TABLE IF NOT EXISTS mensajes (id INTEGER PRIMARY KEY AUTOINCREMENT, texto TEXT)');
 
-// Pantalla mínima sin estilos (solo input y botón)
 app.get('/', (req, res) => {
   res.send(`
     <input id="dato" />
@@ -30,7 +29,7 @@ app.get('/', (req, res) => {
 app.post('/guardar', (req, res) => {
   const { dato } = req.body;
 
-  db.run(`INSERT INTO mensajes (texto) VALUES ('${dato}')`, (err) => {
+  db.run(`INSERT INTO mensajes (texto) VALUES (?)`,[dato], (err) => {
     if (err) return res.status(500).json({ mensaje: 'Error al guardar' });
     res.json({ mensaje: 'Guardado en la base de datos' });
   });
